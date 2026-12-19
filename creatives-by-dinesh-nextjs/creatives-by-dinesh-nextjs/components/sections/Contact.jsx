@@ -1,0 +1,9 @@
+import { siteConfig } from "../../content/site-config";
+
+// EDIT THIS SECTION'S HTML CONTENT IN THE `markup` STRING BELOW.
+// Keep IDs and data attributes used by the interactions unless you update those too.
+const markup = "<section class=\"block\" id=\"contact\" style=\"padding-top:0\">\n<div class=\"wrap contact\">\n<div class=\"band reveal\">\n<div class=\"kicker\" style=\"color:#dce7ff\">Start a project</div>\n<h2>Let's Create Something Amazing Together</h2>\n<p>Tell me about your brand, your campaign or the project you have in mind, and I'll come back with a clear next step.</p>\n<a class=\"mail\" href=\"mailto:hello@example.com\">hello@example.com</a>\n</div>\n<form class=\"enquiry reveal d1\" id=\"enquiry\" novalidate=\"\">\n<div class=\"row2\">\n<label>Name<input autocomplete=\"name\" name=\"name\" placeholder=\"Your name\" required=\"\" type=\"text\"/></label> <label>Email<input autocomplete=\"email\" name=\"email\" placeholder=\"you@company.com\" required=\"\" type=\"email\"/></label>\n</div>\n<label>What do you need? <select name=\"service\" required=\"\"> <option value=\"\">Choose a service</option> <option>Brand identity</option> <option>Social media designs</option> <option>Packaging or print</option> <option>Website UI/UX</option> <option>Photo editing</option> <option>Something else</option> </select> </label> <label>Tell me about the project <textarea name=\"brief\" placeholder=\"Goals, audience, deadline and anything you already have\" required=\"\"></textarea> </label> <button class=\"btn btn-solid\" type=\"submit\">Send enquiry <span aria-hidden=\"true\">→</span></button>\n<p class=\"form-note\" id=\"form-note\">Sending opens your email app with your brief filled in, so nothing leaves this page on its own.</p>\n</form>\n</div>\n</section>";
+
+export default function Contact() {
+  return <div dangerouslySetInnerHTML={{ __html: markup.replaceAll("hello@example.com", siteConfig.contactEmail) }} />;
+}

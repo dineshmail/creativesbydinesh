@@ -1,0 +1,7 @@
+// EDIT THIS SECTION'S HTML CONTENT IN THE `markup` STRING BELOW.
+// Keep IDs and data attributes used by the interactions unless you update those too.
+const markup = "<section class=\"block\" id=\"about\">\n<div class=\"wrap about\">\n<div class=\"reveal\">\n<div class=\"kicker\">About the designer</div>\n<h2 class=\"h\">Good design should feel <em>effortless.</em></h2>\n<p class=\"body\">I'm Dinesh, a freelance graphic designer who turns rough briefs into brands, campaigns and digital products people remember. I combine a clear creative point of view with a calm, organised process, so you know what's coming, when it lands, and why each decision was made.</p>\n<div class=\"pillars\">\n<span>Brand systems</span><span>Social-first design</span><span>Print &amp; packaging</span><span>UI for the web</span>\n</div>\n</div>\n<div class=\"facts\">\n<div class=\"fact reveal d1\">\n<strong>100<b>%</b></strong><span>Creative focus on every brief</span>\n</div>\n<div class=\"fact reveal d2\">\n<strong>5<b>+</b></strong><span>Disciplines: print, social, brand, web and photo</span>\n</div>\n<div class=\"fact reveal d2\">\n<strong>On<b>-</b>time</strong><span>Clear timelines, with delivery dates agreed upfront</span>\n</div>\n<div class=\"fact reveal d3\">\n<strong>1<b>:</b>1</strong><span>Direct collaboration with no account handoffs</span>\n</div>\n</div>\n</div>\n</section>";
+
+export default function About() {
+  return <div dangerouslySetInnerHTML={{ __html: markup }} />;
+}

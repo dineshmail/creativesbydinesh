@@ -1,4 +1,15 @@
-:root{
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&family=Caveat:wght@500;600&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #040a1c;
+  --color-brand-blue: #2a74ff;
+}
+
+/* Original Creatives by Dinesh design system — retained during migration. */
+
+  :root{
     --navy:#040a1c; --navy-2:#081229; --panel:#0b1733; --panel-2:#0f1f42;
     --blue:#2a74ff; --blue-hi:#4d8dff; --muted:#aeb8d2; --text:#d7def2;
     --line:rgba(120,150,255,.2);
@@ -270,3 +281,7 @@
     footer.foot{margin-top:84px}
     .work .view{opacity:1;transform:none}
   }
+
+
+/* Tailwind utility support for the Next.js application shell. */
+.site-root { min-height: 100vh; }

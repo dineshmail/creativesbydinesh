@@ -1,4 +1,13 @@
-(function () {
+"use client";
+
+import { useEffect } from "react";
+import { siteConfig } from "../content/site-config";
+
+export default function SiteInteractions() {
+  useEffect(() => {
+  const controller = new AbortController();
+  const signal = controller.signal;
+  let io;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // header: subtle background once scrolled, plus progress bar
@@ -9,7 +18,7 @@
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
   }
-  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('scroll', onScroll, { passive: true, signal });
   onScroll();
 
   // mobile menu
@@ -18,16 +27,16 @@
   burger.addEventListener('click', () => {
     const open = menu.classList.toggle('open');
     burger.setAttribute('aria-expanded', open);
-  });
+  }, { signal });
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     menu.classList.remove('open');
     burger.setAttribute('aria-expanded', 'false');
-  }));
+  }, { signal }));
 
   // scroll reveal
   const items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduce) {
-    const io = new IntersectionObserver((entries) => {
+    io = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
@@ -44,7 +53,7 @@
     const f = chip.dataset.filter;
     chips.forEach(c => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
     cards.forEach(card => { card.hidden = !(f === 'all' || card.dataset.cat === f); });
-  }));
+  }, { signal }));
 
   // case study viewer
   const cases = [
@@ -82,10 +91,10 @@
     $('case-brief').textContent = c.brief; $('case-result').textContent = 'Result: ' + c.result;
     $('case-deliv').textContent = c.deliv; $('case-formats').textContent = c.formats; $('case-time').textContent = c.time;
     dlg.showModal();
-  }));
-  $('case-close').addEventListener('click', () => dlg.close());
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  dlg.querySelector('#case-cta').addEventListener('click', () => dlg.close());
+  }, { signal }));
+  $('case-close').addEventListener('click', () => dlg.close(), { signal });
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }, { signal });
+  dlg.querySelector('#case-cta').addEventListener('click', () => dlg.close(), { signal });
 
   // enquiry form: opens the visitor's email app with the brief filled in
   const form = $('enquiry');
@@ -94,7 +103,15 @@
     if (!form.checkValidity()) { form.reportValidity(); return; }
     const d = new FormData(form);
     const body = 'Name: ' + d.get('name') + '\nEmail: ' + d.get('email') + '\nService: ' + d.get('service') + '\n\n' + d.get('brief');
-    location.href = 'mailto:hello@example.com?subject=' + encodeURIComponent('Project enquiry: ' + d.get('service')) + '&body=' + encodeURIComponent(body);
-    $('form-note').textContent = 'Your email app should open with the brief ready to send. If it didn\u2019t, write to hello@example.com directly.';
-  });
-})();
+    location.href = 'mailto:' + siteConfig.contactEmail + '?subject=' + encodeURIComponent('Project enquiry: ' + d.get('service')) + '&body=' + encodeURIComponent(body);
+    $('form-note').textContent = 'Your email app should open with the brief ready to send. If it didn\u2019t, write to ' + siteConfig.contactEmail + ' directly.';
+  }, { signal });
+
+    return () => {
+      controller.abort();
+      io?.disconnect();
+    };
+  }, []);
+
+  return null;
+}
